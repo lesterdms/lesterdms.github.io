@@ -129,6 +129,8 @@ form{display:grid;gap:6px}
 label{font-weight:600}
 input:not([type=range]),textarea{width:100%;min-height:48px;margin-bottom:12px;padding:11px 14px;border:2px solid #7d5a92;border-radius:8px;background:var(--deep);color:#fff;font:inherit;resize:vertical}
 form .btn{justify-self:start}
+form .trap{display:none}
+#form-status{min-height:1.6em;font-weight:600}
 footer{background:var(--deep);padding:28px max(5vw,18px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 footer a{display:inline-block;padding:8px 0;margin-right:20px}
 

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="Assets/css/styles.css?v=2026d">
+<link rel="stylesheet" href="Assets/css/styles.css?v=2026e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -255,12 +255,16 @@
       <h2>Get in touch</h2>
       <p>I'm based in the Philippines. Send a message here, or email <a href="mailto:salazarlesterdave@gmail.com">salazarlesterdave@gmail.com</a>.</p>
     </div>
-    <form action="https://formspree.io/f/mwkgglwn" method="POST">
+    <form id="contact-form" action="https://formsubmit.co/salazarlesterdave@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input type="hidden" name="_template" value="table">
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="name">Name</label><input id="name" name="name" autocomplete="name">
       <label for="email">Email (required)</label><input id="email" name="email" type="email" autocomplete="email" required>
       <label for="subject">Subject (required)</label><input id="subject" name="subject" required>
       <label for="message">Message (required)</label><textarea id="message" name="message" rows="6" required></textarea>
       <button class="btn" type="submit">Send message</button>
+      <p id="form-status" role="status"></p>
     </form>
   </div>
 </section>
@@ -277,8 +281,8 @@
   <p>&copy; 2026 Lester Dave Salazar</p>
   <p><a href="https://github.com/lesterdms" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/lesterdavesalazar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/LesterDMS/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/lesterdms/" target="_blank" rel="noopener">Instagram</a><a href="gallery.html">Gallery</a><a href="uplink.html">UpLink</a></p>
 </footer>
-<script src="Assets/js/fleet.js?v=2026d"></script>
-<script src="Assets/js/main.js?v=2026d"></script>
-<script src="Assets/js/terminal.js?v=2026d"></script>
+<script src="Assets/js/fleet.js?v=2026e"></script>
+<script src="Assets/js/main.js?v=2026e"></script>
+<script src="Assets/js/terminal.js?v=2026e"></script>
 </body>
 </html>

@@ -91,3 +91,27 @@ if ($('load')) {
   $('load').addEventListener('input', update);
   update();
 }
+
+// Contact form: send in the background, so visitors stay on the page.
+// Without JavaScript the form still posts to FormSubmit the normal way.
+if ($('contact-form')) {
+  const form = $('contact-form'), button = form.querySelector('button'), status = $('form-status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = `Website message: ${data.subject}`;
+    button.disabled = true; status.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data),
+      });
+      const reply = await res.json();
+      if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
+      form.reset(); status.textContent = "Message sent. I'll reply to your email.";
+    } catch (err) {
+      console.warn(err);
+      status.textContent = "That didn't send. Your message is still here, or you can email me at salazarlesterdave@gmail.com.";
+    }
+    button.disabled = false;
+  });
+}
