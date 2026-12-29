@@ -1,0 +1,9 @@
+<body><iframe id=f width=1200 height=800 src="site/index.html"></iframe><script src=lib.js></script><script>go('fleet',async(W,D,$)=>{
+const st=()=>$('fleet-status').textContent;ok('webgl active',W.fleet.is3D());
+$('ship').click();ok('rollout',await until(()=>/^All 10,000 kiosks on v2.1/.test(st()),16000),st());
+$('chaos').click();ok('chaos knocks',/^[\d,]+ kiosks down/.test(st()),st());ok('chaos recovers',await until(()=>/^All back up/.test(st()),7000),st());
+const c=$('fleet'),r=c.getBoundingClientRect();c.dispatchEvent(new W.PointerEvent('pointerdown',{clientX:r.left+r.width/2,clientY:r.top+r.height/2}));const n=parseInt(st());ok('pointer picks field centre',n>60&&n<90,st());
+await until(()=>/^All back up/.test(st()),7000);
+$('break').click();ok('bad release',await until(()=>/^Rolled back. 9,000/.test(st()),14000),st());
+let k=0,t0=performance.now();while(performance.now()-t0<2000){await new Promise(W.requestAnimationFrame.bind(W));k++}ok('frame rate (software GL)',true,k/2+' fps');
+})</script>

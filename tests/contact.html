@@ -1,0 +1,12 @@
+<body><iframe id=f width=1000 height=800 src="site/index.html"></iframe><script src=lib.js></script><script>go('contact',async(W,D,$)=>{
+let calls=[],A;const say=()=>$('form-status').textContent,btn=$('contact-form').querySelector('button');
+W.fetch=(u,o)=>{calls.push([u,JSON.parse(o.body)]);return A()};
+const send=async(a,ms=200)=>{A=a;calls=[];$('name').value='A';$('email').value='a@example.com';$('subject').value='Hi';$('message').value='Hello';btn.click();await w(ms)};
+btn.click();await w(100);ok('empty form blocked',!calls.length);
+await send(async()=>({ok:true,json:async()=>({ok:true})}));ok('sent',/^Message sent/.test(say())&&$('message').value==''&&!btn.disabled);
+ok('one call, right data',calls.length==1&&calls[0][0]=='https://formspree.io/f/mwkgglwn'&&JSON.stringify(calls[0][1])=='{"name":"A","email":"a@example.com","subject":"Hi","message":"Hello"}');
+await send(async()=>({ok:false,json:async()=>({error:'x'})}));ok('rejected: told, text kept',/didn't send/.test(say())&&$('message').value=='Hello'&&!btn.disabled);
+await send(()=>Promise.reject(new TypeError('offline')));ok('offline: told',/didn't send/.test(say())&&!btn.disabled);
+D.querySelector('.trap').value='bot';await send(async()=>({}));ok('bot ignored',!calls.length);
+await send(()=>new Promise(()=>{}),6500);ok('slow notice at 6s',/^Still sending/.test(say())&&btn.disabled);await w(19200);ok('gives up at 25s',/taking too long/.test(say())&&!btn.disabled&&$('message').value=='Hello');
+})</script>

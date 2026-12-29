@@ -1,0 +1,8 @@
+<body><iframe id=f width=1200 height=800 src="site/index.html"></iframe><iframe id=k src="site/klyro.html"></iframe><iframe id=t src="site/taskstack.html"></iframe><script src=lib.js></script><script>go('projects',async(W,D,$)=>{
+const all={index:f,klyro:k,taskstack:t};
+for(const x of [1440,1000,820,400,360])for(const [n,i] of Object.entries(all)){i.width=x;await w(120);const d=i.contentDocument,e=d.documentElement;const wide=[...d.querySelectorAll('body *')].filter(a=>!a.closest('.gantt,svg,.skip,.term-try,.shell')&&a.getClientRects().length&&a.getBoundingClientRect().right>e.clientWidth+1).map(a=>a.tagName+'.'+a.className);ok(n+' fits '+x,!wide.length,wide.slice(0,3).join())}
+for(const [n,i] of Object.entries(all)){const d=i.contentDocument;ok(n+' one h1',d.querySelectorAll('h1').length==1);ok(n+' share image',/share\.png(\?v=\d+)?$/.test(d.querySelector('meta[property="og:image"]').content));ok(n+' images load',[...d.images].filter(m=>m.src.startsWith(location.origin)&&m.loading!='lazy').every(m=>m.complete&&m.naturalWidth))}
+JSON.parse(D.querySelector('[type="application/ld+json"]').textContent);ok('structured data parses',true);
+f.width=400;await w(200);const top=s=>Math.round(D.querySelectorAll(s)[1].getBoundingClientRect().top)==Math.round(D.querySelectorAll(s)[2].getBoundingClientRect().top);ok('phone buttons pair up',top('.actions .btn')&&top('.fleet-bar .btn'));
+const L=[...D.querySelectorAll('.certs a')].every(a=>Math.abs(a.querySelector('img').getBoundingClientRect().left-a.querySelector('b').getBoundingClientRect().left)<1);ok('badges start at labels',L);
+})</script>

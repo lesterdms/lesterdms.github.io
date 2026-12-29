@@ -20,6 +20,7 @@ section.light,section.dark,section.plum{padding:clamp(56px,8vw,112px) max(5vw,18
 
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px,50% - 620px);height:64px;background:var(--night)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:112%;text-decoration:none}
+.logo:hover .prompt,.logo:focus-visible .prompt{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.15}}
 .top nav{display:flex;gap:4px}
 .top nav a{padding:10px 12px;text-decoration:none;font-size:16px;border-radius:6px}
 .top nav a:hover{background:var(--plum)}
@@ -136,7 +137,7 @@ form .btn{justify-self:start}
 form .trap{display:none}
 #form-status{min-height:1.6em;font-weight:600}
 footer{background:var(--deep);padding:28px max(5vw,18px,50% - 620px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-footer a{display:inline-block;padding:8px 0;margin-right:20px}footer a:last-child{margin-right:0}footer{align-items:center}
+footer a{display:inline-block;padding:8px 0;margin-right:20px}footer a:last-child{margin-right:0}footer{align-items:center}footer p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}footer .badge{padding:0;margin:0}.badge img{height:20px;width:auto}
 
 .art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;margin-top:40px}
 .art button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}

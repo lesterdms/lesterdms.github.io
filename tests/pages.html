@@ -1,0 +1,9 @@
+<body><iframe id=f width=1200 height=800 src="site/index.html"></iframe><script src=lib.js></script><script>go('pages',async()=>{
+for(const p of ['index','gallery','uplink','klyro','taskstack','404']){
+await new Promise(r=>{f.onload=r;f.src='site/'+p+'.html?t'});await w(300);const W=f.contentWindow,D=W.document;W.onerror=m=>errs.push(p+': '+m);errs.push(...W.early.splice(0).map(m=>p+': '+m));
+const a=D.querySelector('.logo'),s=a.querySelector('svg'),c=s&&s.querySelector('.prompt');
+ok(p+' logo shows',s&&s.getBoundingClientRect().height==32&&a.textContent.trim()=='LesterDMS');
+const still=W.getComputedStyle(c).animationName;a.focus({focusVisible:true});ok(p+' prompt blinks only when pointed at',still=='none'&&W.getComputedStyle(c).animationName=='blink',still);a.blur();
+ok(p+' has title and one h1',D.title&&D.querySelectorAll('h1').length==1);ok(p+' links to its checks',!!D.querySelector('footer a.badge img[alt]'));
+const i=[...D.images].filter(x=>x.src.startsWith(location.origin)&&x.loading!='lazy');for(const x of i)await x.decode().catch(()=>{});ok(p+' images load',i.every(x=>x.naturalWidth),i.filter(x=>!x.naturalWidth).map(x=>x.src).join())}
+})</script>

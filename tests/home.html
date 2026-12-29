@@ -1,0 +1,16 @@
+<body><iframe id=f width=1200 height=800 src="site/index.html"></iframe><iframe id=g width=1000 height=700 src="site/gallery.html"></iframe><script src=lib.js></script><script>go('home',async(W,D,$)=>{
+const lit=()=>[...D.querySelectorAll('.stages .on')].map(x=>x.textContent).join(',');
+D.querySelector('[data-f=etap]').click();const e=lit();ok('etap tools',['SQL','JavaScript','Python','ShellCheck','Ubuntu','Alpine','systemd','Nginx','Redis'].every(t=>e.split(',').includes(t)),e);
+[...D.querySelectorAll('.stages button')].find(b=>b.textContent=='Go').click();ok('tool to places',/^Go: used at ETAP, taskstack and klyro$/.test($('where').textContent)&&D.querySelectorAll('.hit').length==3);
+D.querySelector('[data-f=""]').click();ok('clears',!lit()&&!D.querySelector('.hit'));
+const b=$('pods').children[1];b.click();ok('pod killed',/Exited/.test(b.textContent));await until(()=>/Running/.test(b.textContent),8000);ok('pod healed',/Running, 1 restart$/.test(b.textContent));
+for(const [v,n] of [[0,2],[28,2],[29,3],[60,5],[100,5]]){$('load').value=v;$('load').dispatchEvent(new W.Event('input'));ok('load '+v,D.querySelectorAll('.rep.on').length==n)}
+$('term-open').click();ok('terminal opens',!$('term').hidden&&D.activeElement==$('term-in'));
+const cmd=s=>{$('term-in').value=s;$('term-form').dispatchEvent(new W.Event('submit',{cancelable:true}));return $('term-out').lastChild.textContent};
+ok('help',/deploy \[--bad\]/.test(cmd('help')));ok('sudo',/sudoers/.test(cmd('sudo rm -rf /')));ok('unknown',/not found/.test(cmd('toString')));ok('html is text',/not found/.test(cmd('<img src=x>'))&&!$('term-out').querySelector('img'));
+ok('skills etap',/Redis/.test(cmd('skills etap')));ok('load cmd',/5 replicas/.test(cmd('load 90')));ok('bad load',/0 to 100/.test(cmd('load 900')));ok('kill cmd',/Killed web-3/.test(cmd('kill web-3'))&&/Exited|Running/.test(cmd('pods')));ok('deploy cmd',/Canary/.test(cmd('deploy')));await until(()=>/Canary/.test($('fleet-status').textContent),5000);ok('deploy ran',/Canary/.test($('fleet-status').textContent),$('fleet-status').textContent);ok('goto',/Going/.test(cmd('goto projects')));
+D.dispatchEvent(new W.KeyboardEvent('keydown',{key:'Escape'}));ok('esc closes',$('term').hidden);
+for(const x of [1200,960,700,400,360]){f.width=x;g.width=x;$('term').hidden=x>700;await w(300);for(const [n,d] of [['index',D],['gallery',g.contentDocument]]){const e=d.documentElement;const wide=[...d.querySelectorAll('body *')].filter(a=>!a.closest('.gantt,svg,.skip,.term-try')&&a.getClientRects().length&&a.getBoundingClientRect().right>e.clientWidth+1).map(a=>a.tagName+'.'+a.className);ok(n+' width '+x,!wide.length,wide.slice(0,4).join())}}
+$('term').hidden=true;$('menu-button').click();ok('menu opens',W.getComputedStyle($('menu')).display=='flex');$('menu').querySelector('a').click();ok('menu closes',W.getComputedStyle($('menu')).display=='none');
+const G=g.contentDocument;G.querySelectorAll('.art button')[9].click();ok('gallery viewer',G.getElementById('viewer').open);
+})</script>
