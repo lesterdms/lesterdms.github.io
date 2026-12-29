@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>taskstack: a Go API on Kubernetes | Lester Dave Salazar</title>
+<meta name="description" content="A Go and PostgreSQL API on a local Kubernetes cluster, what broke while building it, and how I fixed it.">
+<link rel="canonical" href="https://lesterdms.github.io/taskstack.html">
+<meta property="og:title" content="taskstack: a Go API on Kubernetes">
+<meta property="og:description" content="A Go and PostgreSQL API on a local Kubernetes cluster, what broke while building it, and how I fixed it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesterdms.github.io/taskstack.html">
+<meta property="og:image" content="https://lesterdms.github.io/Assets/img/web/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lester Dave Salazar, DevOps Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d0f28">
+<link rel="icon" type="image/png" href="Assets/img/ldmslogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="Assets/css/styles.css?v=2026i">
+<link rel="stylesheet" href="Assets/css/case.css?v=2026i">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><img src="Assets/img/ldmslogo.png" alt="" width="30" height="35">LesterDMS</a>
+  <button id="menu-button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<div class="case"><div class="case-top">
+  <div>
+    <h1>taskstack</h1>
+    <p class="lead">klyro taught me how Kubernetes thinks. taskstack is the other half: running a real cluster, with the networking, storage, health checks and scaling a service needs day to day.</p>
+    <dl class="facts"><div><dt>2 to 5</dt><dd>API replicas, scaled by CPU use</dd></div><div><dt>50%</dt><dd>CPU target before it adds more</dd></div></dl>
+  </div>
+  <div><pre class="shell" tabindex="0"><b>$ kubectl get pods,hpa -n taskstack</b>
+NAME                        READY  STATUS
+api-68b884c68b-db8w7        1/1    Running
+api-68b884c68b-xbjfv        1/1    Running
+postgres-78cbc6db5b-lj4zb   1/1    Running
+
+NAME  TARGETS      MINPODS  MAXPODS  REPLICAS
+api   cpu: 2%/50%  2        5        2
+
+<b>$ curl localhost/readyz</b>
+{"status":"ready"}</pre>
+  <p class="cap">Real output from my cluster, with some columns removed to fit, December 2026.</p></div>
+</div></div>
+<div class="case-body">
+  <section><h2>How it works</h2><div>
+    <ol class="flow"><li>Ingress<small>ingress-nginx</small></li><li>Service<small>spreads the traffic</small></li><li class="hot">Go API<small>2 to 5 replicas</small></li><li>PostgreSQL<small>on a persistent volume</small></li></ol>
+    <p>Everything is plain Kubernetes manifests, applied with Kustomize to a local kind cluster. The API uses only Go's standard library for HTTP.</p>
+    <p>The API has two health checks. Liveness asks if the process is up. Readiness also checks that the database can be reached, so a pod only gets traffic when it can really serve it.</p></div></section>
+  <section><h2>What broke, and the fix</h2><div>
+    <div class="item"><h3>The cluster kept crashing while starting</h3><p>On Windows with a slow virtual disk, etcd missed its own deadlines, and the Kubernetes API server crashed in a loop with it. I relaxed etcd's <code>heartbeat-interval</code> and <code>election-timeout</code> in the cluster config, and it started reliably.</p></div>
+    <div class="item"><h3>A database update could get stuck</h3><p>The volume can't be shared by two PostgreSQL pods during a rolling update, so the new pod would wait forever. I switched the database to <code>strategy: Recreate</code>, which stops the old pod first.</p></div>
+    <div class="item"><h3>Autoscaling needs a baseline</h3><p>Kubernetes measures CPU use as a percentage of what a pod requests. Without <code>resources.requests.cpu</code> it has nothing to compare against and can't scale at all.</p></div></div></section>
+  <section><h2>What I'd add for production</h2><div><p>This runs on one local node, so it isn't production. The demo database password sits in the repo, which is only acceptable for a demo. A real version needs a secret manager, TLS, database backups, network policies, monitoring, and a pipeline that builds and ships the image.</p></div></section>
+</div>
+<nav class="next" aria-label="More"><a href="https://github.com/lesterdms/taskstack" target="_blank" rel="noopener">taskstack on GitHub</a><a href="index.html#projects">Try the demo</a><a href="klyro.html">Next: klyro</a></nav>
+</main>
+<footer><p>&copy; 2026 Lester Dave Salazar</p><p><a href="index.html">Back to the main page</a></p></footer>
+<script src="Assets/js/main.js?v=2026i"></script>
+</body>
+</html>

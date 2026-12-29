@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>klyro: a container orchestrator in Go | Lester Dave Salazar</title>
+<meta name="description" content="How I built a small Kubernetes-style orchestrator that restarts crashed Docker containers in about a second.">
+<link rel="canonical" href="https://lesterdms.github.io/klyro.html">
+<meta property="og:title" content="klyro: a container orchestrator in Go">
+<meta property="og:description" content="How I built a small Kubernetes-style orchestrator that restarts crashed Docker containers in about a second.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesterdms.github.io/klyro.html">
+<meta property="og:image" content="https://lesterdms.github.io/Assets/img/web/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lester Dave Salazar, DevOps Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d0f28">
+<link rel="icon" type="image/png" href="Assets/img/ldmslogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="Assets/css/styles.css?v=2026i">
+<link rel="stylesheet" href="Assets/css/case.css?v=2026i">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><img src="Assets/img/ldmslogo.png" alt="" width="30" height="35">LesterDMS</a>
+  <button id="menu-button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<div class="case"><div class="case-top">
+  <div>
+    <h1>klyro</h1>
+    <p class="lead">Most people meet Kubernetes from the outside: YAML in, pods out. I wanted to understand the part you never see, the loop that keeps fixing the gap between what you asked for and what is running. So I built one, against real Docker containers.</p>
+    <dl class="facts"><div><dt>1.1 s</dt><dd>typical time from a crash to serving traffic again</dd></div><div><dt>1.9 s</dt><dd>slowest of 10 crashes in a row</dd></div></dl>
+  </div>
+  <div><pre class="shell" tabindex="0"><b>$ docker kill klyro-sitedemo-1</b>
+14:44:37.899 <i>container not running, restarting</i>
+             state=Exited exitCode=137
+14:44:38.283 container restarted
+             restartCount=10
+
+<b>$ curl localhost:8080/pods/sitedemo-1</b>
+"phase": "Running", "restartCount": 10</pre>
+  <p class="cap">Real output, trimmed to fit. Measured on my Windows PC with Docker Desktop and nginx, December 2026: 10 kills, timed until the container answered HTTP again.</p></div>
+</div></div>
+<div class="case-body">
+  <section><h2>How it works</h2><div>
+    <ol class="flow"><li>API server<small>writes what you want</small></li><li>Store<small>wanted and actual state</small></li><li class="hot">Reconciler<small>compares and repairs</small></li><li>Agent<small>talks to Docker</small></li></ol>
+    <p>For every pod, the reconciler asks one question: does what is running match what was asked for? If they match, it does nothing. If a container is missing or has exited, it creates a new one and counts the restart.</p>
+    <p>It wakes up in two ways. Store events make it react to new pods straight away, and a check every 2 seconds makes sure it still gets there if an event is ever missed.</p></div></section>
+  <section><h2>Decisions I made</h2><div>
+    <div class="item"><h3>One program, not microservices</h3><p>It is one machine talking to one Docker daemon. Splitting it up would add retries, serialization and discovery without solving a problem, and would hide the loop I wanted to show. The parts are separate Go packages, so they can still be split later.</p></div>
+    <div class="item"><h3>Only one part may touch containers</h3><p>The API never calls Docker. Every start, stop and restart goes through the reconciler, so a user request and an automatic repair can't fight over the same container.</p></div>
+    <div class="item"><h3>Tests that don't need Docker</h3><p>Docker sits behind an <code>Agent</code> interface with a fake version for tests. GitHub Actions runs the build, <code>go vet</code> and the full test suite with the race detector on every push.</p></div></div></section>
+  <section><h2>What it doesn't do</h2><div><p>I left these out on purpose: more than one machine, networking between pods, storage volumes and authentication. It also polls Docker instead of listening to its events, which is why recovery takes about a second and not milliseconds. Listening to those events is the first thing I would add.</p></div></section>
+</div>
+<nav class="next" aria-label="More"><a href="https://github.com/lesterdms/klyro" target="_blank" rel="noopener">klyro on GitHub</a><a href="index.html#projects">Try the demo</a><a href="taskstack.html">Next: taskstack</a></nav>
+</main>
+<footer><p>&copy; 2026 Lester Dave Salazar</p><p><a href="index.html">Back to the main page</a></p></footer>
+<script src="Assets/js/main.js?v=2026i"></script>
+</body>
+</html>

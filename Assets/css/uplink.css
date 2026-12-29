@@ -1,4 +1,4 @@
-.puzzle{max-width:1160px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,64px);align-items:center}
+.puzzle{padding:clamp(20px,4vw,48px) max(5vw,18px,50% - 620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,64px);align-items:center}
 .puzzle h1{font-size:clamp(40px,6vw,72px)}.side>p{margin-top:12px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .modes button{min-height:44px;padding:0 16px;border:2px solid #9a74ae;border-radius:22px;background:none;color:#fff;font:600 16px Archivo,"Segoe UI",Arial,sans-serif;cursor:pointer}

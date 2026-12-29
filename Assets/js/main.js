@@ -37,14 +37,17 @@ if ($('pods')) {
   const pods = ['web-1', 'web-2', 'web-3'].map(name => ({ name, up: true, restarts: 0 }));
   const box = up => {
     const [face, side, top, rib] = up ? ['#b873da', '#7d459b', '#e0b5f3', '#9a59ba'] : ['#4a2b5c', '#341c43', '#5e3b72', '#3d2250'];
-    const ribs = [22, 38, 54, 70, 86].map(x => `<path d="M${x} 34V84" stroke="${rib}" stroke-width="5"/>`).join('');
-    return `<svg viewBox="0 0 140 96" aria-hidden="true"><path d="M8 26L34 8H134L108 26Z" fill="${top}"/><path d="M108 26L134 8V72L108 92Z" fill="${side}"/><path d="M8 26H108V92H8Z" fill="${face}"/>${ribs}</svg>`;
+    // Same oblique angle for every face: depth is (+26,-18), light from the upper left
+    const front = [17, 28, 39, 50, 61, 72, 83, 94].map(x => `<path d="M${x} 33V83" stroke="${rib}" stroke-width="5"/><path d="M${x - 3} 33V83" stroke="${top}" stroke-width="1" opacity=".7"/>`).join('');
+    const end = [113, 119, 125].map(x => `<path d="M${x} ${32 - (x - 108) * .69}V${81 - (x - 108) * .69}" stroke="${rib}" stroke-width="2.5"/>`).join('');
+    const light = up ? '#fff' : '#ff7354';
+    return `<svg viewBox="0 0 140 100" aria-hidden="true"><path d="M8 93H108L134 75L139 79L113 97H14Z" fill="#000" opacity=".45"/><path d="M8 26L34 8H134L108 26Z" fill="${top}"/><path d="M108 26L134 8V74L108 92Z" fill="${side}"/><path d="M8 26H108V92H8Z" fill="${face}"/>${front}${end}<path d="M8 26H108V31H8ZM8 85H108V92H8Z" fill="${rib}"/><path d="M8 26H12V92H8ZM104 26H108V92H104Z" fill="${top}"/><path d="M8 26.5H108" stroke="#fff" stroke-opacity=".6"/><circle cx="98" cy="38" r="3.5" fill="${light}"/></svg>`;
   };
   $('pods').innerHTML = pods.map((p, i) => `<button type="button" data-i="${i}"><div></div><b>${p.name}</b><span></span></button>`).join('');
   const log = text => {
     const p = document.createElement('div');
     p.textContent = text; $('log').append(p);
-    while ($('log').children.length > 5) $('log').firstChild.remove();
+    while ($('log').children.length > 4) $('log').firstChild.remove();
   };
   const draw = i => {
     const p = pods[i], b = $('pods').children[i];
@@ -92,26 +95,35 @@ if ($('load')) {
   update();
 }
 
-// Contact form: send in the background, so visitors stay on the page.
-// Without JavaScript the form still posts to FormSubmit the normal way.
+// Contact form: send through Formspree in the background, so visitors stay on the page.
+// Without JavaScript the form still posts to Formspree the normal way.
 if ($('contact-form')) {
   const form = $('contact-form'), button = form.querySelector('button'), status = $('form-status');
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
-    data._subject = `Website message: ${data.subject}`;
+    const done = () => { form.reset(); status.textContent = "Message sent. I'll reply to your email."; };
+    if (data._gotcha) return done();          // a bot filled in the hidden field
+    delete data._gotcha;
     button.disabled = true; status.textContent = 'Sending...';
+    const slow = setTimeout(() => { status.textContent = 'Still sending. Thanks for waiting...'; }, 6000);
+    let giveUp;
     try {
-      const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data),
+      const send = fetch(form.action, {
+        method: 'POST', keepalive: true,      // carries on if the visitor leaves the page
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data),
+      }).then(async res => {
+        const reply = await res.json();
+        if (!res.ok || reply.ok !== true) throw new Error(JSON.stringify(reply));
       });
-      const reply = await res.json();
-      if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
-      form.reset(); status.textContent = "Message sent. I'll reply to your email.";
+      await Promise.race([send, new Promise((_, no) => { giveUp = setTimeout(() => no(new Error('timeout')), 25000); })]);
+      done();
     } catch (err) {
       console.warn(err);
-      status.textContent = "That didn't send. Your message is still here, or you can email me at salazarlesterdave@gmail.com.";
+      status.textContent = err.message === 'timeout'
+        ? "This is taking too long, so I can't confirm it was sent. To be sure, email me at salazarlesterdave@gmail.com."
+        : "That didn't send. Your message is still here, or you can email me at salazarlesterdave@gmail.com.";
     }
-    button.disabled = false;
+    clearTimeout(slow); clearTimeout(giveUp); button.disabled = false;
   });
 }
