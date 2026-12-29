@@ -40,6 +40,7 @@
       $(s).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return `Going to ${s}.`;
     }],
     cv: ['download my CV', () => { document.querySelector('a[download]').click(); return 'Downloading.'; }],
+    play: ['play UpLink, a network puzzle', () => { location.href = 'uplink.html'; return 'Connecting.'; }],
     clear: ['clear the screen', () => { out.textContent = ''; }],
     exit: ['close the terminal', () => { toggle(false); }],
   };
@@ -60,7 +61,7 @@
     if (open) { if (!out.childElementCount) print('Type a command, or tap one below. These control the page behind this window.'); input.focus({ preventScroll: true }); }
     else $('term-open').focus({ preventScroll: true });
   }
-  $('term-try').innerHTML = ['help', 'deploy', 'deploy --bad', 'chaos', 'kill web-2', 'load 90', 'skills etap'].map(c => `<button type="button">${c}</button>`).join('');
+  $('term-try').innerHTML = ['help', 'deploy', 'deploy --bad', 'chaos', 'kill web-2', 'load 90', 'skills etap', 'play'].map(c => `<button type="button">${c}</button>`).join('');
   $('term-try').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.textContent); });
   $('term-form').addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
   $('term-open').addEventListener('click', () => toggle(term.hidden));

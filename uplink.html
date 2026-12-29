@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpLink | Lester Dave Salazar</title>
+<meta name="description" content="A network puzzle. Turn the cables until every kiosk is connected to the server. New daily puzzle every day.">
+<meta name="theme-color" content="#1d0f28">
+<link rel="icon" type="image/png" href="Assets/img/ldmslogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="Assets/css/styles.css?v=2026d">
+<link rel="stylesheet" href="Assets/css/uplink.css?v=2026d">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><img src="Assets/img/ldmslogo.png" alt="" width="30" height="35">LesterDMS</a>
+  <button id="menu-button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="puzzle">
+  <div class="side">
+    <h1>UpLink</h1>
+    <p>Turn the cables until every kiosk is connected to the server. Every cable is used, with no loose ends.</p>
+    <div class="modes" id="modes" role="group" aria-label="Puzzle">
+      <button type="button" data-m="daily">Today's puzzle</button>
+      <button type="button" data-m="5">Small</button>
+      <button type="button" data-m="7">Medium</button>
+      <button type="button" data-m="9">Large</button>
+    </div>
+    <dl><div><dt>Kiosks online</dt><dd id="online"></dd></div><div><dt>Turns</dt><dd id="turns"></dd></div><div><dt>Par</dt><dd id="par"></dd></div></dl>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="acts">
+      <button class="btn small line" id="undo">Undo</button>
+      <button class="btn small line" id="hint">Hint</button>
+      <button class="btn small line" id="reset">Start over</button>
+      <button class="btn small" id="next">New puzzle</button>
+    </div>
+    <p class="note">Tap to turn a tile. Right-click, or Shift with Enter, turns it back the other way. Arrow keys move around the board.</p>
+  </div>
+  <div class="board" id="board" role="group" aria-label="Puzzle board"></div>
+</main>
+<footer><p>&copy; 2026 Lester Dave Salazar</p><p><a href="index.html">Back to the main page</a></p></footer>
+<script src="Assets/js/main.js?v=2026d"></script>
+<script src="Assets/js/uplink.js?v=2026d"></script>
+</body>
+</html>

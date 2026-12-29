@@ -1,0 +1,23 @@
+.puzzle{max-width:1160px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,64px);align-items:center}
+.puzzle h1{font-size:clamp(40px,6vw,72px)}.side>p{margin-top:12px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.modes button{min-height:44px;padding:0 16px;border:2px solid #9a74ae;border-radius:22px;background:none;color:#fff;font:600 16px Archivo,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.modes button:hover{background:var(--plum)}.modes [aria-pressed=true]{background:var(--orchid);border-color:var(--orchid);color:var(--ink)}
+.side dl{display:flex;gap:32px;margin-top:24px}.side dt{font-size:15px;color:var(--mute)}
+.side dd{font-size:34px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.say{min-height:3.1em;font-weight:600}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.board{display:grid;width:100%;max-width:min(620px,calc(100vh - 110px));justify-self:center;border-radius:14px;overflow:hidden;background:var(--deep);border:8px solid var(--plum)}
+.board button{position:relative;aspect-ratio:1;padding:0;border:0;background:#2b1438;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.board button.alt{background:#331a43}.board button:hover{background:#4a2461}
+.board button:focus-visible{outline-offset:-3px;z-index:1}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wire{transition:transform .18s ease-out}
+.wire path{fill:none;stroke:#80609a;stroke-width:13;stroke-linecap:butt;transition:stroke .12s var(--d)}
+.wire circle{fill:#80609a;transition:fill .12s var(--d)}
+.on .wire path{stroke:var(--orchid)}.on .wire circle{fill:var(--orchid)}
+.icon .body{fill:#8d6fa3;transition:fill .12s var(--d)}.icon .scr{fill:#24102f}.icon .off{fill:var(--coral)}.icon .tick{fill:none;stroke:#d79bf2;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.on .icon .body{fill:#fbf3ff}.on .icon .tick{opacity:1}.on .icon .off{opacity:0}
+.hinted{box-shadow:inset 0 0 0 4px var(--coral)}
+.won .icon,.won .wire circle{animation:pop .5s calc(var(--d)*2) both}
+@keyframes pop{45%{transform:translateY(-14%)}}
+@media(max-width:820px){.puzzle{grid-template-columns:minmax(0,1fr);gap:20px}.board{order:-1;max-width:560px}.puzzle h1{font-size:40px}.board{border-width:5px}}
